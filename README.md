@@ -1,0 +1,107 @@
+# presidio-gulf
+
+Recognizers for Gulf (GCC) identifiers, built on the `PatternRecognizer` class of
+[Presidio](https://github.com/data-privacy-stack/presidio) (`presidio-analyzer`).
+Context words are in English and Arabic. Arabic-Indic (٠-٩) and Persian (۰-۹) digits are
+accepted everywhere. Status: 0.1.0, early, local only.
+
+## What it detects
+
+Entity, format, validation, base score without context.
+
+- `KW_CIVIL_ID` Kuwait civil ID: 12 digits, `C YYMMDD SSSS K`, C in 1-3. Weighted mod-11 check
+  digit (weights 2,1,6,3,7,9,10,5,8,4,2; check = 11 - sum mod 11, values 10 and 11 rejected),
+  plus month 1-12 and day 1-31. A passing value scores 1.0, a failing one is dropped.
+  Source: PACI, https://www.paci.gov.kw (the weights are the commonly published ones; I could
+  not confirm them against an official PACI document).
+- `BH_CPR` Bahrain CPR: 9 digits, `YYMM` prefix with month 01-12. No public check digit.
+  Score 0.05. Source: Information & eGovernment Authority, https://www.iga.gov.bh
+- `QA_QID` Qatar ID: 11 digits, first digit 2 or 3. No public check digit. Score 0.05.
+  Source: Ministry of Interior, https://portal.moi.gov.qa
+- `OM_CIVIL_ID` Oman civil ID: 8 digits. No public structure or check digit. Score 0.01, only
+  meaningful with context. Source: Royal Oman Police, https://www.rop.gov.om
+- `AE_TRN` UAE Tax Registration Number: 15 digits starting with 100. No public check digit.
+  Score 0.3. Source: Federal Tax Authority, https://tax.gov.ae
+- `SA_CR_NUMBER` Saudi commercial registration: 10 digits, first digit 1-7, second digit 0.
+  No check digit. Score 0.05. Source: Ministry of Commerce, https://mc.gov.sa
+- `GCC_PHONE_NUMBER` mobile numbers for SA (+966 5x), AE (+971 5x), KW (+965 5/6/9),
+  BH (+973 3/6/7), QA (+974 3/5/6/7), OM (+968 7/9). International form `+` or `00` prefix,
+  score 0.5. Local `05x` form (SA/AE) scores 0.1. Source: ITU national numbering plans,
+  https://www.itu.int/en/ITU-T/inr/nnp/Pages/default.aspx
+
+Presidio's context enhancement raises a low score to at least 0.4 when a context word is near
+the match. For the weak entities (Oman, Bahrain, Qatar, Saudi CR) use `score_threshold=0.3`
+so that numbers without context are dropped.
+
+## Not included, see upstream
+
+Presidio has no Gulf directory on its default branch. These are in open upstream pull
+requests and are intentionally not duplicated here:
+
+- Saudi national ID and iqama, Emirates ID: data-privacy-stack/presidio #2588
+- Saudi VAT number and Arabic-Indic digit normalizer: data-privacy-stack/presidio #2594
+
+IBAN (SA, AE, KW, BH, QA, OM) is covered by Presidio's built-in `IbanRecognizer`; check the
+installed version for country coverage. If an upstream pull request later covers an entity
+above, prefer upstream.
+
+## Install
+
+From source:
+
+```
+git clone <this repo>
+cd presidio-gulf
+pip install .
+python -m spacy download en_core_web_lg
+```
+
+## Usage
+
+```python
+from presidio_analyzer import AnalyzerEngine
+from presidio_gulf import register
+
+engine = AnalyzerEngine()
+register(engine, countries=["kw", "bh", "gcc"])
+
+results = engine.analyze(
+    "رقم السجل السكاني: ٨٥٠٣١٢٣٤٥",
+    language="en",
+    score_threshold=0.3,
+)
+```
+
+`register` accepts an `AnalyzerEngine`, a `RecognizerRegistry` or anything with a `registry`
+attribute. `countries` takes any of `kw`, `bh`, `qa`, `om`, `ae`, `sa`, `gcc` (default: all).
+`languages` (default `("en",)`) creates one recognizer instance per language code, for example
+`languages=("en", "ar")` when your engine has an Arabic NLP model. `get_recognizers` returns
+the instances without registering them.
+
+Arabic text analysed with the English spaCy model works for matching, but context words are
+matched on spaCy lemmas, and Arabic clitics (e.g. `للهوية`) are not split by it. The context
+lists include common unprefixed forms only.
+
+## Limitations
+
+- Pattern matching and heuristics, no guarantee of recall or precision.
+- Entities without a check digit (all but Kuwait) match any number of the right shape. Expect
+  false positives on order numbers, timestamps and similar.
+- Kuwait weights and the structure of the other identifiers come from public descriptions, not
+  from official specifications; verify before relying on them.
+- Digit separators inside identifiers are not supported, except in phone numbers.
+- A 10-digit Saudi CR can look like a Saudi national ID; both can fire on the same span.
+- A 15-digit UAE TRN can pass the Luhn check of the credit card recognizer by chance.
+- Passports, driving licences, Bahrain and Qatar phone landlines and other Gulf identifiers are
+  not covered.
+
+## Development
+
+```
+uv venv && uv pip install -e ".[dev]"
+pytest
+ruff check .
+python -m build
+```
+
+Licensed under Apache-2.0.
