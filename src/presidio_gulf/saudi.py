@@ -7,6 +7,7 @@ from ._digits import DIGIT, bounded
 class SaudiCommercialRegistrationRecognizer(GulfRecognizer):
     ENTITY = "SA_CR_NUMBER"
     COUNTRY = "sa"
+    WEAK = True
     PATTERNS = [
         Pattern(
             "sa_cr_10_digits",

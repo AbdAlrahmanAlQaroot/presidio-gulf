@@ -7,6 +7,7 @@ from ._digits import DIGIT, bounded, only_digits
 class BahrainCprRecognizer(GulfRecognizer):
     ENTITY = "BH_CPR"
     COUNTRY = "bh"
+    WEAK = True
     PATTERNS = [Pattern("bh_cpr_9_digits", bounded(f"{DIGIT}{{9}}"), 0.05)]
     CONTEXT = [
         "cpr",

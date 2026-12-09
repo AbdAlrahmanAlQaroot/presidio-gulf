@@ -3,7 +3,27 @@
 Recognizers for Gulf (GCC) identifiers, built on the `PatternRecognizer` class of
 [Presidio](https://github.com/data-privacy-stack/presidio) (`presidio-analyzer`).
 Context words are in English and Arabic. Arabic-Indic (٠-٩) and Persian (۰-۹) digits are
-accepted everywhere. Status: 0.1.0, early, local only.
+accepted everywhere. Status: 0.1.0, early.
+
+## Default and opt-in
+
+Registered by default (checksum or distinctive structure):
+
+- `KW_CIVIL_ID`
+- `AE_TRN`
+- `GCC_PHONE_NUMBER`
+
+Opt-in only (no published check digit, plain digit strings):
+
+- `BH_CPR`
+- `QA_QID`
+- `OM_CIVIL_ID`
+- `SA_CR_NUMBER`
+
+These four are off by default because nothing but length and a loose prefix separates them
+from other numbers; an ordinary value such as "12345678" matches `OM_CIVIL_ID`. Enable them with
+`include_weak=True` (as below), or by naming their country (`countries=["bh"]`). Use them with context
+words and a score threshold.
 
 ## What it detects
 
@@ -30,8 +50,8 @@ Entity, format, validation, base score without context.
   https://www.itu.int/en/ITU-T/inr/nnp/Pages/default.aspx
 
 Presidio's context enhancement raises a low score to at least 0.4 when a context word is near
-the match. For the weak entities (Oman, Bahrain, Qatar, Saudi CR) use `score_threshold=0.3`
-so that numbers without context are dropped.
+the match. When the opt-in entities are enabled, use `score_threshold=0.3` so that numbers
+without context are dropped.
 
 ## Not included, see upstream
 
@@ -46,6 +66,10 @@ installed version for country coverage. If an upstream pull request later covers
 above, prefer upstream.
 
 ## Install
+
+```
+pip install presidio-gulf
+```
 
 From source:
 
@@ -63,7 +87,7 @@ from presidio_analyzer import AnalyzerEngine
 from presidio_gulf import register
 
 engine = AnalyzerEngine()
-register(engine, countries=["kw", "bh", "gcc"])
+register(engine, include_weak=True)
 
 results = engine.analyze(
     "رقم السجل السكاني: ٨٥٠٣١٢٣٤٥",
@@ -73,7 +97,9 @@ results = engine.analyze(
 ```
 
 `register` accepts an `AnalyzerEngine`, a `RecognizerRegistry` or anything with a `registry`
-attribute. `countries` takes any of `kw`, `bh`, `qa`, `om`, `ae`, `sa`, `gcc` (default: all).
+attribute. `countries` takes any of `kw`, `bh`, `qa`, `om`, `ae`, `sa`, `gcc`; naming a
+country registers all of its recognizers, including opt-in ones. Without `countries` the
+default set is registered, plus the opt-in ones when `include_weak=True`.
 `languages` (default `("en",)`) creates one recognizer instance per language code, for example
 `languages=("en", "ar")` when your engine has an Arabic NLP model. `get_recognizers` returns
 the instances without registering them.

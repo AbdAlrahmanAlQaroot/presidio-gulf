@@ -7,6 +7,7 @@ from ._digits import DIGIT, bounded, only_digits
 class QatarQidRecognizer(GulfRecognizer):
     ENTITY = "QA_QID"
     COUNTRY = "qa"
+    WEAK = True
     PATTERNS = [Pattern("qa_qid_11_digits", bounded(f"{DIGIT}{{11}}"), 0.05)]
     CONTEXT = [
         "qid",

@@ -20,19 +20,29 @@ RECOGNIZERS: dict[str, list[type[GulfRecognizer]]] = {
 }
 
 COUNTRIES = tuple(RECOGNIZERS)
+WEAK_ENTITIES = tuple(
+    cls.ENTITY for classes in RECOGNIZERS.values() for cls in classes if cls.WEAK
+)
+DEFAULT_ENTITIES = tuple(
+    cls.ENTITY for classes in RECOGNIZERS.values() for cls in classes if not cls.WEAK
+)
 
 
 def get_recognizers(
     countries: Iterable[str] | None = None,
     languages: Iterable[str] = ("en",),
+    include_weak: bool = False,
 ) -> list[GulfRecognizer]:
-    selected = list(countries) if countries is not None else list(COUNTRIES)
+    explicit = countries is not None
+    selected = list(countries) if explicit else list(COUNTRIES)
     unknown = [c for c in selected if c.lower() not in RECOGNIZERS]
     if unknown:
         raise ValueError(f"Unknown country selection: {unknown}; choose from {COUNTRIES}")
     result = []
     for country in selected:
         for cls in RECOGNIZERS[country.lower()]:
+            if cls.WEAK and not (explicit or include_weak):
+                continue
             for language in languages:
                 result.append(cls(supported_language=language))
     return result
@@ -42,8 +52,9 @@ def register(
     target,
     countries: Iterable[str] | None = None,
     languages: Iterable[str] = ("en",),
+    include_weak: bool = False,
 ):
     registry = getattr(target, "registry", target)
-    for recognizer in get_recognizers(countries, languages):
+    for recognizer in get_recognizers(countries, languages, include_weak):
         registry.add_recognizer(recognizer)
     return target

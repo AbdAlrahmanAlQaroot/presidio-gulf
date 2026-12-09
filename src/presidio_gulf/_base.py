@@ -6,6 +6,7 @@ class GulfRecognizer(PatternRecognizer):
     PATTERNS: list[Pattern] = []
     CONTEXT: list[str] = []
     COUNTRY: str = ""
+    WEAK: bool = False
 
     def __init__(
         self,
