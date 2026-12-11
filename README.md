@@ -1,9 +1,12 @@
 # presidio-gulf
 
-Recognizers for Gulf (GCC) identifiers, built on the `PatternRecognizer` class of
-[Presidio](https://github.com/data-privacy-stack/presidio) (`presidio-analyzer`).
-Context words are in English and Arabic. Arabic-Indic (٠-٩) and Persian (۰-۹) digits are
-accepted everywhere. Status: 0.1.0, early.
+[![PyPI](https://img.shields.io/pypi/v/presidio-gulf)](https://pypi.org/project/presidio-gulf/)
+
+Recognizers for Gulf (GCC) identifiers (Kuwait civil ID, UAE TRN, Gulf phone numbers, and opt-in Bahrain, Qatar, Oman and Saudi IDs), for use with [Presidio](https://github.com/data-privacy-stack/presidio). For teams that run Presidio on Arabic and English text from the Gulf. Context words are in English and Arabic; Arabic-Indic and Persian digits are accepted.
+
+    pip install presidio-gulf
+
+Python 3.10 or newer, depends on `presidio-analyzer`. Status: 0.1.0, early.
 
 ## Default and opt-in
 
