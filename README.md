@@ -68,13 +68,7 @@ IBAN (SA, AE, KW, BH, QA, OM) is covered by Presidio's built-in `IbanRecognizer`
 installed version for country coverage. If an upstream pull request later covers an entity
 above, prefer upstream.
 
-## Install
-
-```
-pip install presidio-gulf
-```
-
-From source:
+## Install from source
 
 ```
 git clone <this repo>
