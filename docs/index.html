@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presidio recognizers for Kuwait civil ID, UAE TRN and Gulf (GCC) identifiers</title>
+<meta name="description" content="Unofficial Presidio recognizers for Gulf (GCC) identifiers: Kuwait civil ID, UAE TRN, Gulf phone numbers, plus opt-in Bahrain, Qatar, Oman and Saudi IDs.">
+<link rel="canonical" href="https://abdalrahmanalqaroot.github.io/presidio-gulf/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Presidio recognizers for Kuwait civil ID, UAE TRN and Gulf (GCC) identifiers">
+<meta property="og:description" content="Unofficial Presidio recognizers for Gulf (GCC) identifiers: Kuwait civil ID, UAE TRN, Gulf phone numbers, plus opt-in Bahrain, Qatar, Oman and Saudi IDs.">
+<meta property="og:url" content="https://abdalrahmanalqaroot.github.io/presidio-gulf/">
+<meta property="og:site_name" content="presidio-gulf">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "presidio-gulf",
+  "description": "Unofficial Presidio recognizers for Gulf (GCC) identifiers: Kuwait civil ID, UAE TRN, Gulf phone numbers, plus opt-in Bahrain, Qatar, Oman and Saudi IDs.",
+  "codeRepository": "https://github.com/AbdAlrahmanAlQaroot/presidio-gulf",
+  "programmingLanguage": "Python",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "url": "https://abdalrahmanalqaroot.github.io/presidio-gulf/",
+  "author": {
+    "@type": "Person",
+    "name": "Abd Alrahman Qaroot"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is there a Presidio recognizer for Kuwait civil ID or UAE TRN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. KW_CIVIL_ID and AE_TRN are registered by default, along with GCC_PHONE_NUMBER. Kuwait civil ID uses a weighted mod-11 check digit; UAE TRN is 15 digits starting with 100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I install presidio-gulf from PyPI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run pip install presidio-gulf. It needs Python 3.10 or newer and depends on presidio-analyzer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Gulf identifiers does it cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "KW_CIVIL_ID, AE_TRN and GCC_PHONE_NUMBER by default, and BH_CPR, QA_QID, OM_CIVIL_ID and SA_CR_NUMBER as opt-in. Saudi national ID, iqama and Emirates ID are not included and are in open upstream pull requests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I detect Bahrain, Qatar, Oman or Saudi IDs with Presidio in Python?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call register(engine, include_weak=True) or name a country such as countries=[\"bh\"], and use score_threshold=0.3. These entities have no published check digit, so expect false positives."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on Arabic text?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Context words are in English and Arabic, and Arabic-Indic and Persian digits are accepted. Arabic clitics are not split by the English spaCy model, so context lists include common unprefixed forms only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it accurate enough to rely on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is pattern matching and heuristics with no guarantee of recall or precision. The Kuwait weights and the other identifier structures come from public descriptions, not official specifications, so verify before relying on them."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--mut:#555;--bd:#ddd;--cb:#f4f4f5;--ln:#0b57d0}
+@media (prefers-color-scheme:dark){:root{--bg:#121214;--fg:#e8e8ea;--mut:#a0a0a8;--bd:#33333a;--cb:#1c1c20;--ln:#8ab4f8}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2rem 1rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .5rem}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--bd);padding-bottom:.3rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .2rem}
+a{color:var(--ln)}
+pre,code{background:var(--cb);border-radius:4px}
+code{padding:.1rem .3rem}
+pre{padding:1rem;overflow-x:auto;border:1px solid var(--bd)}
+pre code{padding:0}
+.mut{color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>presidio-gulf</h1>
+<p class="mut">Presidio recognizers for Kuwait civil ID, UAE TRN and Gulf (GCC) identifiers. Unofficial.</p>
+<p>presidio-gulf is a Python package of Presidio recognizers for Gulf (GCC) identifiers: Kuwait civil ID, UAE TRN, Gulf phone numbers, and opt-in Bahrain, Qatar, Oman and Saudi IDs. It is for teams that run Presidio on Arabic and English text from the Gulf. Context words are in English and Arabic, and Arabic-Indic and Persian digits are accepted. Requires Python 3.10 or newer and depends on presidio-analyzer. Status 0.1.0, early. Licensed under Apache-2.0.</p>
+<p class="mut">Pattern matching and heuristics only; identifier structures come from public descriptions, so verify before relying on them.</p>
+<p lang="ar" dir="rtl">البيانات الشخصية الهوية المدنية</p>
+<h2>Install</h2>
+<pre><code>pip install presidio-gulf</code></pre>
+<h2>Usage</h2>
+<pre><code>from presidio_analyzer import AnalyzerEngine
+from presidio_gulf import register
+
+engine = AnalyzerEngine()
+register(engine, include_weak=True)
+
+results = engine.analyze(
+    &quot;رقم السجل السكاني: ٨٥٠٣١٢٣٤٥&quot;,
+    language=&quot;en&quot;,
+    score_threshold=0.3,
+)</code></pre>
+<h2>FAQ</h2>
+<h3>Is there a Presidio recognizer for Kuwait civil ID or UAE TRN?</h3>
+<p>Yes. KW_CIVIL_ID and AE_TRN are registered by default, along with GCC_PHONE_NUMBER. Kuwait civil ID uses a weighted mod-11 check digit; UAE TRN is 15 digits starting with 100.</p>
+<h3>How do I install presidio-gulf from PyPI?</h3>
+<p>Run pip install presidio-gulf. It needs Python 3.10 or newer and depends on presidio-analyzer.</p>
+<h3>Which Gulf identifiers does it cover?</h3>
+<p>KW_CIVIL_ID, AE_TRN and GCC_PHONE_NUMBER by default, and BH_CPR, QA_QID, OM_CIVIL_ID and SA_CR_NUMBER as opt-in. Saudi national ID, iqama and Emirates ID are not included and are in open upstream pull requests.</p>
+<h3>How do I detect Bahrain, Qatar, Oman or Saudi IDs with Presidio in Python?</h3>
+<p>Call register(engine, include_weak=True) or name a country such as countries=[&quot;bh&quot;], and use score_threshold=0.3. These entities have no published check digit, so expect false positives.</p>
+<h3>Does it work on Arabic text?</h3>
+<p>Context words are in English and Arabic, and Arabic-Indic and Persian digits are accepted. Arabic clitics are not split by the English spaCy model, so context lists include common unprefixed forms only.</p>
+<h3>Is it accurate enough to rely on?</h3>
+<p>It is pattern matching and heuristics with no guarantee of recall or precision. The Kuwait weights and the other identifier structures come from public descriptions, not official specifications, so verify before relying on them.</p>
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/AbdAlrahmanAlQaroot/presidio-gulf">Source repository on GitHub</a></li>
+<li><a href="llms.txt">llms.txt</a></li>
+<li><a href="https://pypi.org/project/presidio-gulf/">presidio-gulf on PyPI</a></li>
+</ul>
+<p class="mut">Licensed under Apache-2.0.</p>
+</main>
+</body>
+</html>
