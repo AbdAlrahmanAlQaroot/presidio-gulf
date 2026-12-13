@@ -127,4 +127,24 @@ ruff check .
 python -m build
 ```
 
+## FAQ
+
+### Is there a Presidio recognizer for Kuwait civil ID or UAE TRN?
+Yes. `KW_CIVIL_ID` and `AE_TRN` are registered by default, along with `GCC_PHONE_NUMBER`. Kuwait civil ID uses a weighted mod-11 check digit; UAE TRN is 15 digits starting with 100.
+
+### How do I install presidio-gulf from PyPI?
+Run `pip install presidio-gulf`. It needs Python 3.10 or newer and depends on `presidio-analyzer`.
+
+### Which Gulf identifiers does it cover?
+`KW_CIVIL_ID`, `AE_TRN` and `GCC_PHONE_NUMBER` by default, and `BH_CPR`, `QA_QID`, `OM_CIVIL_ID` and `SA_CR_NUMBER` as opt-in. Saudi national ID, iqama and Emirates ID are not included and are in open upstream pull requests.
+
+### How do I detect Bahrain, Qatar, Oman or Saudi IDs with Presidio in Python?
+Call `register(engine, include_weak=True)` or name a country such as `countries=["bh"]`, and use `score_threshold=0.3`. These entities have no published check digit, so expect false positives.
+
+### Does it work on Arabic text?
+Context words are in English and Arabic, and Arabic-Indic and Persian digits are accepted. Arabic clitics are not split by the English spaCy model, so context lists include common unprefixed forms only.
+
+### Is it accurate enough to rely on?
+It is pattern matching and heuristics with no guarantee of recall or precision. The Kuwait weights and the other identifier structures come from public descriptions, not official specifications, so verify before relying on them.
+
 Licensed under Apache-2.0.
