@@ -11,7 +11,7 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Abd Alrahman Qaroot" }]
-keywords = ["presidio", "pii", "gulf", "gcc", "arabic", "kuwait", "bahrain", "qatar", "oman", "uae", "saudi"]
+keywords = ["presidio", "pii", "gulf", "gcc", "arabic", "kuwait", "bahrain", "qatar", "oman", "uae", "saudi", "recognizer", "civil-id", "data-privacy"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
@@ -27,7 +27,9 @@ classifiers = [
 dependencies = ["presidio-analyzer>=2.2.355"]
 
 [project.urls]
-Homepage = "https://github.com/AbdAlrahmanAlQaroot/presidio-gulf"
+Homepage = "https://abdalrahmanalqaroot.github.io/presidio-gulf/"
+Documentation = "https://abdalrahmanalqaroot.github.io/presidio-gulf/"
+Source = "https://github.com/AbdAlrahmanAlQaroot/presidio-gulf"
 Repository = "https://github.com/AbdAlrahmanAlQaroot/presidio-gulf"
 Issues = "https://github.com/AbdAlrahmanAlQaroot/presidio-gulf/issues"
 
