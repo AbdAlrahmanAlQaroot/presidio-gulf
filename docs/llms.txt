@@ -1,6 +1,6 @@
 # presidio-gulf
 
-> presidio-gulf is a Python package of Presidio recognizers for Gulf (GCC) identifiers: Kuwait civil ID, UAE TRN, Gulf phone numbers, and opt-in Bahrain, Qatar, Oman and Saudi IDs. It is for teams that run Presidio on Arabic and English text from the Gulf. Context words are in English and Arabic, and Arabic-Indic and Persian digits are accepted. Requires Python 3.10 or newer and depends on presidio-analyzer. Status 0.1.0, early. Licensed under Apache-2.0. Pattern matching and heuristics only; identifier structures come from public descriptions, so verify before relying on them.
+> presidio-gulf is a Python package of Presidio recognizers for Gulf (GCC) identifiers: Kuwait civil ID, UAE TRN, Gulf phone numbers, and opt-in Bahrain, Qatar, Oman and Saudi IDs. It is for teams that run Presidio on Arabic and English text from the Gulf. Context words are in English and Arabic, and Arabic-Indic and Persian digits are accepted. Requires Python 3.10 or newer and depends on presidio-analyzer. Status 0.1.1, early. Licensed under Apache-2.0. Pattern matching and heuristics only; identifier structures come from public descriptions, so verify before relying on them.
 
 ## Docs
 
