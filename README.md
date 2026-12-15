@@ -43,8 +43,10 @@ Entity, format, validation, base score without context.
   Source: Ministry of Interior, https://portal.moi.gov.qa
 - `OM_CIVIL_ID` Oman civil ID: 8 digits. No public structure or check digit. Score 0.01, only
   meaningful with context. Source: Royal Oman Police, https://www.rop.gov.om
-- `AE_TRN` UAE Tax Registration Number: 15 digits starting with 100. No public check digit.
-  Score 0.3. Source: Federal Tax Authority, https://tax.gov.ae
+- `AE_TRN` UAE Tax Registration Number: 15 digits. No public check digit. Starting with 100
+  scores 0.3; any other 15 digits score 0.05 and need context words. The 100 prefix is a
+  heuristic, not an official rule. Source: Federal Tax Authority,
+  https://tax.gov.ae/en/content/uae.einvoicing.aspx
 - `SA_CR_NUMBER` Saudi commercial registration: 10 digits, first digit 1-7, second digit 0.
   No check digit. Score 0.05. Source: Ministry of Commerce, https://mc.gov.sa
 - `GCC_PHONE_NUMBER` mobile numbers for SA (+966 5x), AE (+971 5x), KW (+965 5/6/9),
@@ -130,7 +132,7 @@ python -m build
 ## FAQ
 
 ### Is there a Presidio recognizer for Kuwait civil ID or UAE TRN?
-Yes. `KW_CIVIL_ID` and `AE_TRN` are registered by default, along with `GCC_PHONE_NUMBER`. Kuwait civil ID uses a weighted mod-11 check digit; UAE TRN is 15 digits starting with 100.
+Yes. `KW_CIVIL_ID` and `AE_TRN` are registered by default, along with `GCC_PHONE_NUMBER`. Kuwait civil ID uses a weighted mod-11 check digit; UAE TRN is 15 digits; a 100 prefix raises the score but is a heuristic, not an official rule.
 
 ### How do I install presidio-gulf from PyPI?
 Run `pip install presidio-gulf`. It needs Python 3.10 or newer and depends on `presidio-analyzer`.

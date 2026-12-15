@@ -87,10 +87,33 @@ def test_oman_length():
 def test_uae_trn():
     rec = UaeTrnRecognizer()
     assert len(run(rec, "TRN 100123456789012")) == 1
-    assert run(rec, "TRN 200123456789012") == []
     assert run(rec, "TRN 10012345678901") == []
     assert run(rec, "TRN 1001234567890123") == []
     assert len(run(rec, to_arabic_indic("100123456789012"))) == 1
+
+
+def trn_score(engine, text):
+    res = [r for r in engine.analyze(text, "en") if r.entity_type == "AE_TRN"]
+    assert len(res) == 1
+    return res[0].score
+
+
+def test_uae_trn_non_100_prefix_weak(engine):
+    rec = UaeTrnRecognizer()
+    res = run(rec, "TRN 200123456789012")
+    assert [r.score for r in res] == [0.05]
+    assert len(run(rec, to_arabic_indic("200123456789012"))) == 1
+    assert run(rec, "TRN 20012345678901") == []
+    assert run(rec, "TRN 2001234567890123") == []
+    assert trn_score(engine, "200123456789012 here") == pytest.approx(0.05)
+    assert trn_score(engine, "TRN 200123456789012") == pytest.approx(0.4)
+
+
+def test_uae_trn_100_prefix_scores(engine):
+    rec = UaeTrnRecognizer()
+    assert [r.score for r in run(rec, "100123456789012")] == [0.3]
+    assert trn_score(engine, "100123456789012 here") == pytest.approx(0.3)
+    assert trn_score(engine, "TRN 100123456789012") == pytest.approx(0.65)
 
 
 def test_saudi_cr():

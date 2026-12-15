@@ -38,7 +38,7 @@
       "name": "Is there a Presidio recognizer for Kuwait civil ID or UAE TRN?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. KW_CIVIL_ID and AE_TRN are registered by default, along with GCC_PHONE_NUMBER. Kuwait civil ID uses a weighted mod-11 check digit; UAE TRN is 15 digits starting with 100."
+        "text": "Yes. KW_CIVIL_ID and AE_TRN are registered by default, along with GCC_PHONE_NUMBER. Kuwait civil ID uses a weighted mod-11 check digit; UAE TRN is 15 digits; a 100 prefix raises the score but is a heuristic, not an official rule."
       }
     },
     {
@@ -123,7 +123,7 @@ results = engine.analyze(
 )</code></pre>
 <h2>FAQ</h2>
 <h3>Is there a Presidio recognizer for Kuwait civil ID or UAE TRN?</h3>
-<p>Yes. KW_CIVIL_ID and AE_TRN are registered by default, along with GCC_PHONE_NUMBER. Kuwait civil ID uses a weighted mod-11 check digit; UAE TRN is 15 digits starting with 100.</p>
+<p>Yes. KW_CIVIL_ID and AE_TRN are registered by default, along with GCC_PHONE_NUMBER. Kuwait civil ID uses a weighted mod-11 check digit; UAE TRN is 15 digits; a 100 prefix raises the score but is a heuristic, not an official rule.</p>
 <h3>How do I install presidio-gulf from PyPI?</h3>
 <p>Run pip install presidio-gulf. It needs Python 3.10 or newer and depends on presidio-analyzer.</p>
 <h3>Which Gulf identifiers does it cover?</h3>
