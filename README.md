@@ -6,7 +6,7 @@ Recognizers for Gulf (GCC) identifiers (Kuwait civil ID, UAE TRN, Gulf phone num
 
     pip install presidio-gulf
 
-Python 3.10 or newer, depends on `presidio-analyzer`. Status: 0.1.1, early.
+Python 3.10 or newer, depends on `presidio-analyzer`. Status: 0.1.2, early.
 
 ## Default and opt-in
 
